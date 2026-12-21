@@ -1,0 +1,21 @@
+.tsts{position:fixed;top:5.5rem;right:1rem;z-index:2200;display:flex;flex-direction:column;gap:.6rem;width:min(360px,calc(100vw - 2rem));pointer-events:none}
+.tst{position:relative;overflow:hidden;display:flex;gap:.75rem;align-items:flex-start;padding:.85rem 1rem;background:#fff;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:.5rem;box-shadow:0 12px 32px #0003;pointer-events:auto;animation:tst-in .35s var(--ease)}
+.tst>i{color:var(--c);font-size:1.2rem}.tst>div{flex:1;line-height:1.35}.tst b,.tst span{display:block}
+.tst button{border:0;background:none;font-size:1.4rem;line-height:1;color:#5b7075}
+.tst-success{--c:#1f7a74}.tst-error{--c:#c0362c}.tst-warn{--c:#b77908}
+.tst i.life{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--c);transform-origin:left;animation:tst-life 6s linear forwards}
+.tst:hover i.life{animation-play-state:paused}
+@keyframes tst-in{from{opacity:0;transform:translateX(110%)}}@keyframes tst-life{to{transform:scaleX(0)}}
+.reach{list-style:none;padding:0;margin-top:2rem;border-top:1px solid var(--line)}
+.reach li{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.reach a{flex:1;display:flex;gap:1rem;align-items:center;padding:1rem .25rem;text-decoration:none;color:var(--ink);min-width:0}
+.reach a>i{font-size:1.35rem;color:var(--sea)}.reach span{font-size:.9rem;color:#5b7075;overflow-wrap:anywhere}.reach b{display:block;font-size:1.15rem;color:var(--ink)}
+.reach a:hover b{color:var(--sea)}.reach button{border:0;background:none;color:var(--sea);padding:.6rem}
+.sheet{background:#fff;border:1px solid var(--line);border-top:4px solid var(--sun);border-radius:.6rem;padding:1rem .75rem 1.5rem;margin:0}
+.sheet fieldset legend{font-size:inherit}
+.pick,.sugs{display:flex;flex-wrap:wrap;gap:.5rem}.pick input{position:absolute;opacity:0}
+.pick label{padding:.45rem 1rem;border:1px solid var(--line);border-radius:.5rem;cursor:pointer}
+.pick input:checked+label{background:var(--ink);border-color:var(--ink);color:#fff}.pick input:focus-visible+label{outline:3px solid var(--sun)}
+.sugs{margin-bottom:.6rem}.sugs button,#fix{border:1px dashed var(--sea);background:none;color:var(--sea);border-radius:.5rem;padding:.2rem .7rem;font-size:.95rem}
+.sugs button:hover{background:#1f7a7414}#fix{margin-top:.4rem}
+.count{text-align:right;font-size:.85rem;color:#5b7075}.sheet .bad{border-color:#c0362c}

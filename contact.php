@@ -21,16 +21,22 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
   $err[]='Could not save your inquiry. Please call us instead.'; }
 }
 require 'includes/header.php';
-$ig=fn($ic,$f)=>'<div class="input-group"><span class="input-group-text"><i class="bi bi-'.$ic.'"></i></span>'.$f.'</div>'; ?>
-<section class="container py-5"><div class="row g-5"><div class="col-lg-5"><h1>Contact us</h1><p class="lead">Let us help you take the next step toward your dream home.</p>
-<p><a href="tel:<?=SITE['tel']?>" class="btn btn-outline-dark mb-2"><i class="bi bi-telephone"></i> <?=e(SITE['phone'])?></a><br><a href="mailto:<?=e(SITE['email'])?>" class="btn btn-outline-dark mb-2"><i class="bi bi-envelope"></i> <?=e(SITE['email'])?></a><br><a href="<?=e(SITE['fb'])?>" target="_blank" rel="noopener" class="btn btn-outline-dark"><i class="bi bi-facebook"></i> Facebook</a></p></div>
-<div class="col-lg-7"><?php if($ok): ?><div class="alert alert-success" role="status"><i class="bi bi-check-circle"></i> Thank you. Your inquiry was received and we will contact you soon.</div><?php else: foreach($err as $x) echo '<div class="alert alert-danger" role="alert"><i class="bi bi-exclamation-circle"></i> '.e($x).'</div>'; ?>
-<form method="post" class="row g-3"><input type="hidden" name="t" value="<?=csrf()?>"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-<div class="col-12"><label class="form-label" for="f-name">Full name</label><?=$ig('person','<input class="form-control" id="f-name" name="name" required maxlength="100" autocomplete="name" value="'.e($v['name']).'">')?></div>
-<div class="col-md-6"><label class="form-label" for="f-email">Email</label><?=$ig('envelope','<input class="form-control" id="f-email" type="email" name="email" required maxlength="150" autocomplete="email" value="'.e($v['email']).'">')?></div>
-<div class="col-md-6"><label class="form-label" for="f-mobile">Mobile number</label><?=$ig('phone','<input class="form-control" id="f-mobile" type="tel" inputmode="tel" name="mobile" required maxlength="20" autocomplete="tel" value="'.e($v['mobile']).'">')?></div>
-<div class="col-md-6"><label class="form-label" for="f-look">Looking for</label><select class="form-select" id="f-look" name="looking"><?php foreach($LOOK as $o) echo '<option'.($v['looking']===$o?' selected':'').'>'.$o.'</option>';?></select></div>
-<div class="col-md-6"><label class="form-label" for="f-src">How did you learn about us?</label><select class="form-select" id="f-src" name="source"><?php foreach($SRC as $o) echo '<option'.($v['source']===$o?' selected':'').'>'.$o.'</option>';?></select></div>
-<div class="col-12"><label class="form-label" for="f-msg">Message</label><textarea class="form-control" id="f-msg" name="message" rows="5" required maxlength="2000"><?=e($v['message'])?></textarea></div>
-<div class="col-12"><button class="btn btn-warning btn-lg"><i class="bi bi-send"></i> Send inquiry</button></div></form><?php endif; ?></div></div></section>
+$msgs=array_map(fn($x)=>['error',$x],$err); if($ok) $msgs[]=['success','Your inquiry was received. We will contact you soon.'];
+$SUG=['Price list'=>'Please send me the latest price list.','Site visit'=>'I would like to schedule a site visit.','Payment terms'=>'What payment terms and financing options are available?','Available units'=>'Which units are still available?'];
+echo toasts($msgs); ?>
+<section class="container py-5"><div class="row g-4 g-lg-5">
+<div class="col-lg-5"><h1>Contact us</h1><p class="lead">Let us help you take the next step toward your dream home.</p>
+<ul class="reach">
+<li><a href="tel:<?=SITE['tel']?>"><i class="bi bi-telephone"></i><span>Call us<b><?=e(SITE['phone'])?></b></span></a><button type="button" data-copy="<?=e(SITE['phone'])?>" aria-label="Copy phone number"><i class="bi bi-copy"></i></button></li>
+<li><a href="mailto:<?=e(SITE['email'])?>"><i class="bi bi-envelope"></i><span>Email<b><?=e(SITE['email'])?></b></span></a><button type="button" data-copy="<?=e(SITE['email'])?>" aria-label="Copy email address"><i class="bi bi-copy"></i></button></li>
+<li><a href="<?=e(SITE['fb'])?>" target="_blank" rel="noopener"><i class="bi bi-facebook"></i><span>Message us on<b>Facebook</b></span></a></li></ul></div>
+<div class="col-lg-7"><form method="post" id="inq" class="sheet row g-3"><input type="hidden" name="t" value="<?=csrf()?>"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<fieldset class="col-12"><legend class="form-label">Looking for</legend><div class="pick"><?php foreach($LOOK as $i=>$o) echo '<input type="radio" name="looking" id="lk'.$i.'" value="'.e($o).'"'.($v['looking']===$o?' checked':'').'><label for="lk'.$i.'">'.e($o).'</label>'; ?></div></fieldset>
+<div class="col-12"><label class="form-label" for="f-name">Full name</label><input class="form-control" id="f-name" name="name" required minlength="2" maxlength="100" autocomplete="name" data-err="Enter your full name." value="<?=e($v['name'])?>"></div>
+<div class="col-md-6"><label class="form-label" for="f-email">Email</label><input class="form-control" id="f-email" type="email" name="email" required maxlength="150" autocomplete="email" data-err="Enter a valid email address." value="<?=e($v['email'])?>"><button type="button" id="fix" hidden></button></div>
+<div class="col-md-6"><label class="form-label" for="f-mobile">Mobile number</label><input class="form-control" id="f-mobile" type="tel" name="mobile" required pattern="[+0-9 \(\)\-]{7,20}" maxlength="20" autocomplete="tel" placeholder="09XX XXX XXXX" data-err="Enter a valid mobile number." value="<?=e($v['mobile'])?>"></div>
+<div class="col-12"><label class="form-label" for="f-msg">Message</label><div class="sugs"><?php foreach($SUG as $l=>$t) echo '<button type="button" data-sug="'.e($t).'"><i class="bi bi-plus"></i>'.e($l).'</button>'; ?></div>
+<textarea class="form-control" id="f-msg" name="message" rows="5" required minlength="5" maxlength="2000" data-err="Write a short message."><?=e($v['message'])?></textarea><div class="count"><span id="cnt">0</span> / 2000</div></div>
+<div class="col-md-6"><label class="form-label" for="f-src">How did you learn about us?</label><select class="form-select" id="f-src" name="source"><?php foreach($SRC as $o) echo '<option'.($v['source']===$o?' selected':'').'>'.e($o).'</option>';?></select></div>
+<div class="col-md-6 d-flex align-items-end"><button class="btn btn-warning btn-lg w-100" id="send"><i class="bi bi-send"></i> <span>Send inquiry</span></button></div></form></div></div></section>
 <?php require 'includes/footer.php'; ?>

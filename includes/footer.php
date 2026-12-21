@@ -9,6 +9,5 @@
 <div class="col-md-6"><a class="card pj h-100 text-decoration-none" href="project.php?p=<?=e($k)?>"><div class="imgw"><?=img($p['hero'],$p['name'])?></div><div class="card-body"><h3 class="h5 mb-1"><?=e($p['name'])?></h3>
 <p class="text-secondary small mb-2"><span class="pm-meta"><?=ico('pin')?><?=e($p['loc'])?></span><span class="pm-meta"><?=ico('house')?><?=$cnt?> model<?=$cnt===1?'':'s'?></span></p><p class="small mb-3"><?=e($p['intro'])?></p><span class="btn btn-warning btn-sm pm-go">View project <?=ico('arrow')?></span></div></a></div><?php endforeach;?></div></div>
 <div class="modal-footer"><a class="btn btn-outline-dark" href="project.php"><?=ico('grid')?> View all projects</a><button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?=ico('x')?> Close</button></div></div></div></div>
-<a class="btn btn-warning rounded-pill call" href="tel:<?=SITE['tel']?>"><i class="bi bi-telephone-fill"></i> Call now</a>
 <button class="btn btn-dark rounded-circle totop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
-<script src="assets/vendor/bootstrap.bundle.min.js"></script><script src="assets/js/app.js?v=<?=filemtime(__DIR__.'/../assets/js/app.js')?>"></script></body></html>
+<script src="assets/vendor/bootstrap.bundle.min.js"></script><script src="assets/js/app.js?v=<?=filemtime(__DIR__.'/../assets/js/app.js')?>"></script><script src="assets/js/mobile.js?v=5"></script><script src="assets/js/chat.js?v=6"></script><script src="assets/js/forms.js?v=1"></script></body></html>

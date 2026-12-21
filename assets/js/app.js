@@ -12,14 +12,14 @@ tt?.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 const count=c=>{if(c.dataset.done)return;c.dataset.done=1;const to=+c.dataset.n,t0=performance.now();(function f(t){const p=Math.min((t-t0)/1400,1);c.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)};
 const reveal=el=>{el.classList.add('in');io.unobserve(el);$$('[data-n]',el).concat(el.dataset.n?[el]:[]).forEach(count)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;if(e.target.classList.contains('snap')){$$('[data-a]',e.target).forEach(reveal);io.unobserve(e.target)}else reveal(e.target)}),{rootMargin:'0px 0px -8% 0px'});
-$$('[data-a]').forEach(el=>io.observe(el));$$('.snap').forEach(el=>io.observe(el));
+$$('[data-a]').forEach(el=>io.observe(el));window.__dhOK=1;$$('.snap').forEach(el=>io.observe(el));
 setTimeout(()=>$$('[data-a]:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)reveal(el)}),1500); /* safety net: never leave something on screen invisible */
 /* hero slider */
 const sl=$('.slider');if(sl){const S=$$('.slide',sl),D=$$('.dots button',sl);let i=0,T;
  const go=n=>{S[i].classList.remove('on');D[i].classList.remove('on');i=(n+S.length)%S.length;S[i].classList.add('on');D[i].classList.add('on')};
  const play=()=>{clearInterval(T);if(!RM)T=setInterval(()=>{if(!document.hidden)go(i+1)},6500)};
  $('.next',sl).onclick=()=>{go(i+1);play()};$('.prev',sl).onclick=()=>{go(i-1);play()};D.forEach((d,n)=>d.onclick=()=>{go(n);play()});
- sl.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')clearInterval(T)});sl.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')play()});
+ /* auto slide keeps running while the mouse is over the slider */
  let x0;sl.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});sl.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50){go(i+(d<0?1:-1));play()}});
  addEventListener('keydown',e=>{if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||(e.key!=='ArrowRight'&&e.key!=='ArrowLeft'))return;
   if(/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)||document.body.classList.contains('modal-open')||$('.lightbox'))return;

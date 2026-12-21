@@ -3,6 +3,10 @@
 function sess(){if(session_status()!==PHP_SESSION_ACTIVE){session_set_cookie_params(['httponly'=>true,'samesite'=>'Lax','secure'=>!empty($_SERVER['HTTPS'])]);session_start();}}
 require __DIR__.'/data.php';
 function e($s){return htmlspecialchars((string)$s,ENT_QUOTES,'UTF-8');}
+/* pop-up messages, top right. $type: success | error | warn. Readable without JS; toast.js adds close and timer. */
+function toasts($list){$h='';foreach($list as [$type,$msg]){$t=['success'=>['Sent','check-circle-fill'],'error'=>['Check this','x-circle-fill'],'warn'=>['Warning','exclamation-triangle-fill']][$type];
+ $h.='<div class="tst tst-'.$type.'" role="'.($type==='success'?'status':'alert').'"><i class="bi bi-'.$t[1].'"></i><div><b>'.$t[0].'</b><span>'.e($msg).'</span></div><button type="button" aria-label="Dismiss">&times;</button></div>';}
+ return '<div class="tsts">'.$h.'</div>';}
 function csrf(){sess();return $_SESSION['t']??($_SESSION['t']=bin2hex(random_bytes(16)));}
 /* $mode: 0 = lazy (default), 1 = eager, 2 = eager + high priority (the first image on screen) */
 /* photos come from dreamhouseph.com: img.php downloads each one once, keeps a local copy, and serves it fast after that */

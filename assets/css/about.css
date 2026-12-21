@@ -1,0 +1,17 @@
+.ab h2{margin:0 0 .8rem}.ab section{padding:clamp(3rem,7vw,6rem) 0}
+.ab img{width:100%;height:auto;display:block}
+.ab-photo{margin:0;border-radius:12px;overflow:hidden;box-shadow:18px 18px 0 var(--sun)}
+.ab-motto{font:600 1.35rem 'Bricolage Grotesque',sans-serif;color:var(--sea)}
+.ab-goals{background:var(--ink);color:#fff}.ab-goals h2{color:var(--sun)}
+.ab-goals .col-md-6+.col-md-6{border-left:1px solid #fff2}
+.ab-who .nav{border-bottom:1px solid var(--line);gap:0}
+.ab-who .nav-link{width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;color:var(--ink);font-weight:600;padding:1rem}
+.ab-who .nav-link.active{background:var(--sun);color:var(--ink)}
+.ab-who .tab-content{font-size:1.25rem}
+.ab-end{background:#fff}.ab-end figure{margin:0;overflow:hidden;border-radius:8px}
+@media(max-width:767px){.ab-goals .col-md-6+.col-md-6{border-left:0;border-top:1px solid #fff2;padding-top:1.5rem}}
+.ab-steps{list-style:none;padding:0;margin:2rem 0 0;counter-reset:s}
+.ab-steps li{counter-increment:s;border-top:3px solid var(--sun);padding-top:1rem}
+.ab-steps li:before{content:counter(s);font:800 2.4rem 'Bricolage Grotesque',sans-serif;color:var(--sea)}
+.ab-proj a{display:block;color:var(--ink);text-decoration:none}.ab-proj img{border-radius:10px;margin-bottom:.8rem}
+.ab-proj a:hover h3{color:var(--sea);text-decoration:underline}

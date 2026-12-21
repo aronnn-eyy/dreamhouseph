@@ -1,0 +1,67 @@
+.dh-veil{position:fixed;inset:0;z-index:1060;background:#1c212899;display:flex;align-items:flex-end;justify-content:center}
+
+.dh-box{position:relative;width:100%;max-width:440px;max-height:92dvh;display:flex;flex-direction:column;background:#fff;color:#1c2128;border-radius:24px 24px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.dh-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}.dh-head b{display:block;font-size:1.2rem}.dh-head small{color:#4b5864}
+.dh-x{margin-left:auto;flex:none;width:42px;height:42px;border:1px solid #d9e1e1;border-radius:12px;background:#fff;color:#1c2128}
+.dh-list{overflow:auto;display:grid;gap:10px}
+.dh-row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 14px;border:1px solid #d9e1e1;border-radius:14px;background:#fff;color:#1c2128;text-decoration:none}
+.dh-row>i{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#e8f2f1;color:#1f7a74;font-size:1.25rem}
+.dh-row b,.dh-row span{display:block}.dh-row span{font-size:.88rem;color:#4b5864}
+.dh-row.main{background:#1f7a74;border-color:#1f7a74;color:#fff}.dh-row.main span{color:#dceceb}.dh-row.main>i{background:#ffffff26;color:#f0b132}
+.dh-open{position:fixed;right:24px;bottom:88px;z-index:1055;width:54px;height:54px;border-radius:50%;border:0;background:#f0b132;color:#1c2128;font-size:1.4rem;box-shadow:0 6px 16px #0004}
+.dh-win{position:fixed;z-index:1050;right:24px;bottom:152px;width:380px;height:min(600px,calc(100dvh - 170px));display:flex;flex-direction:column;overflow:hidden;background:#f6f8f8;color:#1c2128;border-radius:20px;box-shadow:0 16px 48px #0006}
+.dh-win [hidden]{display:none!important}
+.dh-win header{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(120deg,#1c2128,#1f7a74);color:#fff;line-height:1.25}
+.dh-win header div{flex:1;min-width:0}.dh-win header b,.dh-win header small{display:block}.dh-win header small{font-size:.8rem;color:#dceceb}
+.dh-win header button{width:34px;height:34px;border:0;border-radius:10px;background:#ffffff26;color:#fff}
+.dh-av{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:#1f7a74;display:grid;place-items:center;font-size:1.2rem}
+.dh-on{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5fd68f;margin-right:6px}
+.dh-start{flex:1;overflow:auto;padding:20px;background:#fff;text-align:center}.dh-start>i{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#e8f2f1;color:#1f7a74;font-size:1.4rem}
+.dh-start h2{font-size:1.25rem;margin:14px 0 8px}.dh-start p{color:#4b5864;font-size:.92rem}.dh-start label{display:block;text-align:left;font-weight:700;font-size:.88rem;margin-bottom:12px}
+.dh-start input{display:block;width:100%;margin-top:6px;padding:11px 14px;border:1px solid #d9e1e1;border-radius:12px;font-size:16px;font-weight:400}
+.dh-start>button{width:100%;padding:12px;border:0;border-radius:12px;background:#1f7a74;color:#fff;font-weight:700;margin-bottom:12px}.dh-start>small{display:block;color:#4b5864;font-size:.78rem}
+.dh-chat{flex:1;min-height:0;display:flex;flex-direction:column}
+.dh-log{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;padding:12px;scrollbar-width:thin}
+.dh-log>*{flex:none}.dh-date{align-self:center;font-size:.76rem;color:#4b5864;background:#e6ecec;border-radius:20px;padding:3px 12px}
+.dh-msg{align-self:flex-start;max-width:88%;padding:10px 13px;background:#fff;border:1px solid #d9e1e1;border-radius:14px;animation:dhin .25s ease-out}
+.dh-msg b{display:block;font-size:.72rem;color:#1f7a74;text-transform:uppercase;letter-spacing:.05em}.dh-msg p{margin:0;white-space:pre-line}.dh-msg small{display:block;font-size:.7rem;color:#6b7680;margin-top:3px}
+.dh-msg.me{align-self:flex-end;background:#f0b132;border-color:#f0b132}.dh-msg.me small{color:#1c2128}.dh-msg a{display:block;font-weight:700;color:#1f7a74}
+.dh-typing{display:flex;gap:5px;padding:15px 14px}.dh-typing s{width:7px;height:7px;border-radius:50%;background:#6b7680;animation:dhdot 1s infinite}.dh-typing s:nth-child(2){animation-delay:.15s}.dh-typing s:nth-child(3){animation-delay:.3s}
+.dh-sug{border-top:1px solid #d9e1e1;padding:8px 12px}.dh-sh{display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#4b5864}
+.dh-sh button{width:26px;height:26px;border:1px solid #1f7a74;border-radius:50%;background:#fff;color:#1f7a74}.dh-sh button:first-child{margin-left:auto}
+.dh-quick{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 0}.dh-quick button{flex:none;border:1px solid #1f7a74;color:#1f7a74;background:#fff;border-radius:20px;padding:5px 12px;font-size:.88rem;font-weight:700}
+.dh-bar{height:4px;border-radius:4px;background:#d9e1e1}.dh-bar s{display:block;height:100%;border-radius:4px;background:#1f7a74}
+.dh-emo{display:flex;justify-content:flex-end;padding:4px 12px}.dh-emo button{border:0;background:none;font-size:1.3rem}
+.dh-form{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid #d9e1e1}.dh-form input{flex:1;min-width:0;border:1px solid #d9e1e1;border-radius:24px;padding:10px 14px;font-size:16px}
+.dh-form button{border:0;background:none;color:#8a6100;font-size:1.3rem;padding:0}.dh-form button:last-child{background:#f0b132;color:#1c2128;font-size:.95rem;font-weight:700;border-radius:24px;padding:10px 18px}
+.dh-wa{display:block;text-align:center;padding:10px;background:#1c2128;color:#fff;font-weight:700;font-size:.9rem;text-decoration:none}
+@keyframes dhdot{30%{transform:translateY(-5px);opacity:.5}}@keyframes dhin{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:991px){.dh-open{display:none}.dh-win{left:10px;right:10px;width:auto;bottom:calc(var(--tab) + 30px + env(safe-area-inset-bottom));height:min(600px,calc(100dvh - var(--top) - var(--tab) - 44px))}}
+@media(min-width:992px){.dh-veil{justify-content:flex-end;padding:0 24px 24px;background:transparent;pointer-events:none}.dh-box{pointer-events:auto;border-radius:20px;box-shadow:0 12px 40px #0005;max-height:calc(100dvh - 48px)}}
+/* smooth open and close */
+.dh-veil{transition:opacity .3s,visibility 0s}.dh-veil[hidden]{display:flex;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility 0s .3s}
+.dh-box{transition:transform .35s cubic-bezier(.2,.8,.2,1);outline:0}.dh-veil[hidden] .dh-box{transform:translateY(100%);pointer-events:none}
+.dh-win{transform-origin:bottom right;transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.dh-win[hidden]{display:flex;opacity:0;visibility:hidden;transform:translateY(24px) scale(.96);pointer-events:none;transition:opacity .25s,transform .25s,visibility 0s .25s}
+/* phones: full width */
+@media(max-width:991px){
+.dh-box{max-width:none;max-height:calc(100dvh - 12px)}
+.dh-win{left:0;right:0;bottom:calc(var(--tab) + env(safe-area-inset-bottom));height:calc(100dvh - var(--top) - var(--tab) - env(safe-area-inset-top) - env(safe-area-inset-bottom));border-radius:0;box-shadow:none;transform-origin:bottom}
+}
+@media(max-width:991px) and (max-height:820px){
+.dh-box{padding-top:12px}.dh-box .dh-head{margin-bottom:8px}.dh-box .dh-head small{font-size:.8rem}
+.dh-list{gap:6px}.dh-row{padding:6px 12px;line-height:1.3}.dh-row>i{width:36px;height:36px;font-size:1.05rem}.dh-row span{font-size:.8rem}
+}
+/* phones: full-screen chat */
+@media(max-width:991px){
+.dh-win{inset:0;width:auto;height:100vh;height:100dvh;z-index:1065;border-radius:0}
+.dh-win header{padding-top:calc(12px + env(safe-area-inset-top))}
+.dh-wa,.dh-start{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+html:has(.dh-win:not([hidden])){overflow:hidden}
+}
+/* centre the welcome form (auto margins keep the top reachable on short screens) */
+.dh-start{display:flex;flex-direction:column}.dh-start>*{flex:none}
+.dh-start>i{align-self:center;margin-top:auto}.dh-start>small{margin-bottom:auto}
+
+/* desktop: chat in the corner, back-to-top beside it on the same centre line */
+@media(min-width:992px){.dh-open{right:24px;bottom:24px}.dh-win{bottom:90px;height:min(600px,calc(100dvh - 108px))}.totop{right:90px;bottom:28px}}

@@ -380,3 +380,25 @@ blockquote footer{background:none;margin:.6rem 0 0;padding:0;color:#5b7075}
 }
 @media(max-width:991px){.stats .sl{white-space:normal}}
 
+
+/* community banners: slow continuous pan, keeps moving on hover */
+@media(prefers-reduced-motion:no-preference){
+.banner img{animation:ban-pan 12s ease-in-out infinite alternate}
+.banner .trk.rev img{animation-direction:alternate-reverse}
+}
+@keyframes ban-pan{from{scale:1.07;translate:-3% 0}to{scale:1.16;translate:3% 0}}
+
+/* first slide: its opening animation also has to play on page load / refresh */
+@media(prefers-reduced-motion:no-preference){
+.slide:first-child.on>img{animation:in-zoom 6s ease-out both}
+.slide:first-child.on .cap h1{animation:in-up 1s var(--ease) .5s backwards}
+.slide:first-child.on .cap p{animation:in-up 1s var(--ease) .8s backwards}
+.slide:first-child.on .cap .btn{animation:in-up 1s var(--ease) 1.1s backwards}
+}
+@keyframes in-zoom{from{transform:scale(1.14)}to{transform:scale(1)}}
+@keyframes in-up{from{opacity:0;transform:translateY(40px)}}
+
+/* footer stays at the bottom of the screen even when a page is short (home is always taller than the screen) */
+body:not(.home){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+body:not(.home)>footer{margin-top:auto}
+body:not(.home)>main{width:100%}
